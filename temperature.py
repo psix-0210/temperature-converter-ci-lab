@@ -9,7 +9,7 @@ def celsius_to_fahrenheit(celsius: float) -> float:
 
 
 def fahrenheit_to_celsius(fahrenheit: float) -> float:
-    """Return the equivalent temperature in degrees Celsius."""
+    """Convert Fahrenheit to Celsius. For example, 77 F converts to 25 C."""
     return (fahrenheit - 32) * 5 / 9
 
 
