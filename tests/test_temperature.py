@@ -34,3 +34,12 @@ class CommandLineTests(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertEqual(result.stdout.strip(), "25 °C")
+
+    def test_cli_rejects_invalid_temperature(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "temperature", "invalid"],
+            capture_output=True,
+            encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("invalid float value", result.stderr)
